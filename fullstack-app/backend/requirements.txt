@@ -1,0 +1,18 @@
+# Python requirements for sandboxed code execution
+numpy>=1.24.0
+matplotlib>=3.7.0
+
+# These packages are pre-installed and safe for educational use:
+# - math (built-in)
+# - statistics (built-in)
+# - random (built-in)
+# - datetime (built-in)
+# - json (built-in)
+# - collections (built-in)
+# - itertools (built-in)
+# - functools (built-in)
+# - operator (built-in)
+# - typing (built-in)
+
+# Installation command:
+# pip3 install -r requirements.txt

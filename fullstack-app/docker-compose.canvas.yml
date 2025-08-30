@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  canvas-base:
+    build:
+      context: ./docker/canvas
+      dockerfile: Dockerfile
+    image: melynoise/canvas:latest
+    volumes:
+      - canvas-workspace:/workspace
+    networks:
+      - canvas-network
+    stdin_open: true
+    tty: true
+    environment:
+      - CANVAS_ID=${CANVAS_ID}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    read_only: false
+    tmpfs:
+      - /tmp
+      - /var/tmp
+    cpu_shares: 512
+    mem_limit: 512m
+    memswap_limit: 1g
+
+volumes:
+  canvas-workspace:
+    driver: local
+
+networks:
+  canvas-network:
+    driver: bridge

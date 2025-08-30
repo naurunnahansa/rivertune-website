@@ -1,0 +1,31 @@
+{
+  "name": "fullstack-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "start": "cd backend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.56.0",
+    "concurrently": "^8.2.2",
+    "node-fetch": "^3.3.2"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@types/ws": "^8.18.1",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/xterm": "^5.5.0",
+    "dotenv": "^17.2.1",
+    "monaco-editor": "^0.52.2",
+    "pg": "^8.16.3",
+    "ws": "^8.18.3"
+  }
+}

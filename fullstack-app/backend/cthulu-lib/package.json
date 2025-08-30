@@ -1,0 +1,29 @@
+{
+  "name": "cthulu-lib",
+  "version": "1.0.0",
+  "description": "Cthulu AI Agent Library",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "test": "tsx comprehensive-tests.ts",
+    "test:streaming": "tsx comprehensive-tests.ts | grep -E '(Streaming|📡|🌊|streaming)'",
+    "demo:streaming-tools": "tsx streaming-tool-demo.ts",
+    "build": "tsc",
+    "dev": "tsx watch index.ts"
+  },
+  "dependencies": {
+    "openai": "^4.0.0",
+    "zod": "^3.22.0",
+    "dotenv": "^16.3.1",
+    "langfuse": "^3.0.0",
+    "rxjs": "^7.8.1",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}
