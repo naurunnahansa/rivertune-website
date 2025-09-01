@@ -80,17 +80,17 @@ router.get('/summary', (req, res) => {
     `
   };
 
-  const results = {};
+  const results: Record<string, any> = {};
   let completed = 0;
   const totalQueries = Object.keys(queries).length;
 
   Object.entries(queries).forEach(([key, sql]) => {
-    db.all(sql, [], (err, rows) => {
+    db.all(sql, [], (err, rows: any[]) => {
       if (err) {
         console.error(`Error in ${key} query:`, err);
         results[key] = null;
       } else {
-        results[key] = rows.length === 1 && rows[0].count !== undefined ? rows[0].count : rows;
+        results[key] = rows.length === 1 && rows[0]?.count !== undefined ? rows[0].count : rows;
       }
       
       completed++;

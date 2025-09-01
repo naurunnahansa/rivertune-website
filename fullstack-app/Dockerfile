@@ -19,6 +19,9 @@ COPY . .
 # Build frontend (skip TypeScript checking)
 RUN cd frontend && npx vite build
 
+# Build backend
+RUN cd backend && npm run build
+
 # Production stage
 FROM node:20-alpine
 
@@ -35,6 +38,9 @@ COPY backend ./backend
 
 # Copy built frontend from builder stage
 COPY --from=builder /app/frontend/dist ./frontend/dist
+
+# Copy built backend from builder stage
+COPY --from=builder /app/backend/dist ./backend/dist
 
 # Create data directory for SQLite
 RUN mkdir -p /app/backend/data
