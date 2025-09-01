@@ -56,32 +56,12 @@ export const RivertuneLanding: React.FC = () => {
     }
   ];
 
-  const teamMembers = [
-    {
-      name: "Alex Rivers",
-      role: "Creative Director / Founder",
-      bio: "Visionary game designer with 15+ years crafting immersive experiences",
-      avatar: "https://i.pravatar.cc/150?img=33"
-    },
-    {
-      name: "Sam Chen",
-      role: "Lead Developer",
-      bio: "Full-stack wizard turning wild ideas into playable realities",
-      avatar: "https://i.pravatar.cc/150?img=5"
-    },
-    {
-      name: "Maya Patel",
-      role: "Art Director",
-      bio: "Creating stunning visuals that bring game worlds to life",a3
-      avatar: "https://i.pravatar.cc/150?img=47"
-    },
-    {
-      name: "Jordan Lee",
-      role: "Game Designer",
-      bio: "Crafting engaging mechanics and unforgettable player experiences",
-      avatar: "https://i.pravatar.cc/150?img=12"
-    }
-  ];
+  const founder = {
+    name: "Haritha Naurunna",
+    role: "Founder",
+    bio: "Been working in game dev for over 5 years! Loves visual novels and is an awesome dude... I was paid to write this.",
+    avatar: "https://i.pravatar.cc/150?img=33"
+  };
 
   const stats = [
     { icon: Gamepad2, value: "4", label: "Games Released" },
@@ -102,11 +82,30 @@ export const RivertuneLanding: React.FC = () => {
     setCurrentGameIndex(index);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thanks for reaching out! We\'ll get back to you soon.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    
+    try {
+      const response = await fetch('http://localhost:3000/api/contact/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        alert(data.message || 'Thanks for reaching out! We\'ll get back to you soon.');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        alert(data.error || 'Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('Failed to submit form. Please try again later.');
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -124,8 +123,10 @@ export const RivertuneLanding: React.FC = () => {
     if (!ctx) return;
 
     const resize = () => {
-      canvas.width = window.innerWidth / 4;
-      canvas.height = window.innerHeight / 4;
+      // Use a fixed pixel size for uniform noise
+      const pixelSize = 3;
+      canvas.width = Math.ceil(window.innerWidth / pixelSize);
+      canvas.height = Math.ceil(window.innerHeight / pixelSize);
     };
 
     const createNoise = () => {
@@ -174,10 +175,13 @@ export const RivertuneLanding: React.FC = () => {
       {/* TV static noise overlay */}
       <canvas 
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full opacity-[0.015] pointer-events-none mix-blend-screen"
+        className="absolute inset-0 opacity-[0.005] pointer-events-none mix-blend-screen"
         style={{ 
           imageRendering: 'pixelated',
-          filter: 'contrast(1.2)'
+          filter: 'contrast(1.2)',
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover'
         }}
       />
       
@@ -347,36 +351,34 @@ export const RivertuneLanding: React.FC = () => {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black text-white mb-6" 
                 style={{ fontFamily: "'Rubik Mono One', monospace" }}>
-              MEET THE TEAM
+              MEET THE FOUNDER
             </h2>
             <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              The creative minds behind Rivertune Games
+              The creative mind behind Rivertune Games
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <div key={index} className="group relative">
-                <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 hover:bg-white/10 transition-all duration-300 hover:transform hover:scale-105">
-                  <div className="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden ring-4 ring-white/20">
-                    <img 
-                      src={member.avatar} 
-                      alt={member.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <h3 className="text-xl font-bold text-white text-center mb-1">
-                    {member.name}
-                  </h3>
-                  <p className="text-purple-400 text-center text-sm mb-3">
-                    {member.role}
-                  </p>
-                  <p className="text-white/60 text-center text-sm">
-                    {member.bio}
-                  </p>
+          <div className="flex justify-center">
+            <div className="group relative max-w-sm">
+              <div className="bg-white/5 backdrop-blur-sm rounded-xl p-8 hover:bg-white/10 transition-all duration-300 hover:transform hover:scale-105">
+                <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-white/20">
+                  <img 
+                    src={founder.avatar} 
+                    alt={founder.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
+                <h3 className="text-2xl font-bold text-white text-center mb-2">
+                  {founder.name}
+                </h3>
+                <p className="text-purple-400 text-center text-lg mb-4">
+                  {founder.role}
+                </p>
+                <p className="text-white/70 text-center text-base">
+                  {founder.bio}
+                </p>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -407,7 +409,7 @@ export const RivertuneLanding: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-white/60 text-sm">Email</p>
-                      <p className="text-white">hello@rivertunegames.com</p>
+                      <p className="text-white">unknownuser12399@gmail.com</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -416,7 +418,7 @@ export const RivertuneLanding: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-white/60 text-sm">Phone</p>
-                      <p className="text-white">+1 (555) 123-4567</p>
+                      <p className="text-white">+94759123007</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -425,7 +427,7 @@ export const RivertuneLanding: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-white/60 text-sm">Location</p>
-                      <p className="text-white">San Francisco, CA</p>
+                      <p className="text-white">Colombo, Sri Lanka</p>
                     </div>
                   </div>
                 </div>

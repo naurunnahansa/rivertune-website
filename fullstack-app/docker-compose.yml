@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: rivertune-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - ./data:/app/backend/data
+    networks:
+      - rivertune-network
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: rivertune-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - rivertune-network
+    depends_on:
+      - app
+
+networks:
+  rivertune-network:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

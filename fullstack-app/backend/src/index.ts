@@ -4,10 +4,16 @@ import helmet from 'helmet';
 import dotenv from 'dotenv';
 import path from 'path';
 import { createServer } from 'http';
+import cookieParser from 'cookie-parser';
 import apiRouter from './routes/api';
+import contactRouter from './routes/contact';
+import newsletterRouter from './routes/newsletter';
+import analyticsRouter from './routes/analytics';
+import adminRouter from './routes/admin';
 import { errorHandler } from './middleware/errorHandler';
 import { rateLimiter } from './middleware/rateLimiter';
 import WebSocketServer from './services/websocketServer';
+import './database/database';
 
 dotenv.config();
 
@@ -37,8 +43,13 @@ app.use(cors({
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 app.use('/api/v1', rateLimiter, apiRouter);
+app.use('/api/contact', rateLimiter, contactRouter);
+app.use('/api/newsletter', rateLimiter, newsletterRouter);
+app.use('/api/analytics', analyticsRouter);
+app.use('/api/admin', adminRouter);
 
 if (process.env.NODE_ENV === 'production') {
   const frontendPath = path.join(process.cwd(), '../frontend/dist');
